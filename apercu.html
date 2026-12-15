@@ -36,7 +36,6 @@ span{font-size:21px;font-weight:500;line-height:1}
 #waves{position:absolute;right:-2%;top:0;width:61%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 26%)}
 .crumb{color:#bfd2e7;font-size:13px;margin-bottom:54px}
 .tag{gap:12px;font-size:12px;letter-spacing:1.75px;font-weight:800;text-transform:uppercase;color:#0062a9;margin-bottom:16px}
-.tag:before{content:'';width:30px;height:2px;background:#0cc6ef}
 .hero .tag,.dark .tag{color:var(--cyan)}
 h1{font-size:clamp(52px,5.25vw,78px);line-height:1.07;letter-spacing:-.055em;margin:19px 0;font-weight:800}
 em{font-style:normal;color:var(--cyan)}
@@ -57,7 +56,7 @@ h3,strong{font-size:21px;letter-spacing:-.025em;line-height:1.24;margin:14px 0 8
 .cards svg{width:60px;height:60px;padding:12px;fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;background:var(--tile);border-radius:16px}
 .cards span{position:absolute;right:24px;top:26px;color:var(--accent)}
 .cards p{font-size:16px;font-weight:400;margin:0}
-.link{display:inline-block;font-size:15px;color:#005da9;text-decoration:underline;text-underline-offset:4px}
+.link{display:inline-block;font-size:15px;color:#005da9;text-decoration:none}
 .risks+.link,#advice{margin-top:22px}
 .split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%}
 .map svg{width:100%;display:block}
@@ -67,7 +66,8 @@ h3,strong{font-size:21px;letter-spacing:-.025em;line-height:1.24;margin:14px 0 8
 #contact{color:#034c90;overflow-wrap:anywhere;font-weight:bold;margin-bottom:10px}
 details{border-bottom:1px solid #d4e6f4;padding:20px 0}
 summary{cursor:pointer;font-weight:bold;font-size:18px}
-p a{text-decoration:underline}
+p a{color:#005da9}
+.dark p a{color:white}
 footer{background:var(--ink);color:white;text-align:center;padding:24px;font-size:14px}
 dialog{border:none;border-radius:18px;width:min(580px,94%);padding:36px;color:inherit}
 dialog::backdrop{background:#041b3daa}
@@ -97,7 +97,7 @@ dialog p{font-size:15px;margin-bottom:12px}
 details[open] summary{color:#005d9d}
 .dark{background:linear-gradient(125deg,#041933,#06366b)}
 .steps{grid-template-columns:repeat(3,1fr);counter-reset:step;gap:35px}
-.steps>div{border-top:1px solid #65d8ff80;padding-top:18px}
+.steps>div{padding-top:18px}
 .steps h3:before{counter-increment:step;content:'0' counter(step);margin-right:15px;color:var(--cyan)}
 .steps h3{margin:0 0 12px}
 .dark section>p{max-width:810px}
@@ -143,7 +143,7 @@ details[open] summary{color:#005d9d}
 .intro .crumb{margin-bottom:28px}
 .intro p{max-width:780px}
 .journey{display:flex;flex-wrap:wrap;gap:12px 30px;color:var(--cyan)}
-.journey a:hover{color:white;text-decoration:underline}
+.journey a:hover{color:white;text-decoration:none}
 #equipements .cards article{display:flex;flex-direction:column}
 #equipements .cards p{margin-bottom:24px}
 #equipements .cards .btn{margin-top:auto}
@@ -160,7 +160,7 @@ details[open] summary{color:#005d9d}
 #equipements article details{padding:10px 0;border:0;margin:0 0 16px}
 #equipements article summary{font-size:14px;color:#07539c}
 #equipements article details p{margin:12px 0 0;font-size:15px}
-#equipements article details a{text-decoration:underline}
+#equipements article details a{text-decoration:none}
 #equipements .cards article>p{margin-bottom:4px}
 #enquete details{margin-top:22px;border-color:#65d8ff80}
 #enquete summary:hover,#enquete details[open] summary{color:var(--cyan)}
@@ -197,19 +197,17 @@ header a:hover,.trail a:hover,.trail b{color:#bd237b}
 .hero,#demande{background:linear-gradient(110deg,#2954a5 35%,#304e99 65%,#63458d);width:min(96.8%,1560px);margin:auto;border-radius:22px;overflow:hidden}
 .hero .wrap,.intro{padding:54px 0}
 .hero p,.dark p,.dark .link{color:white}
-.hero .tag:before,.dark .tag:before{background:#ff84c1}
 .hero em{color:#fff}
 .hero .btn,.dark .btn{color:#21478e;background:white}
 .hero .btn:hover,.dark .btn:hover{color:#b52479}
-.hero a+a:hover,.dark a:hover{color:white;text-decoration:underline}
+.hero a+a:hover,.dark a:hover{color:white;text-decoration:none}
 #pause{background:#284981}
 .tag{color:#b52479}
-.tag:before,.steps h3:before{background:var(--ribbon)}
 .steps h3:before{background:none;color:#ffd2eb}
 .btn,.modes [aria-pressed=true]{background:#2b53a3}
 .btn:hover{background:#1b3d82}
 .dark,footer{background:#233e7b}
-#enquete details[open] summary,#enquete summary:hover{color:white;text-decoration:underline}
+#enquete details[open] summary,#enquete summary:hover{color:white;text-decoration:none}
 .notice{border-color:#c23285}
 .risks svg{background:linear-gradient(125deg,#2c55a2,#604993);stroke:#fff}
 .solid{fill:#fff}
