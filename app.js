@@ -96,6 +96,11 @@ function route(){
 }
 window.addEventListener('hashchange',route)
 route()
+const filenames={
+  "gnss": "ANFR_Formulaire_de_signalement_d_une_perturbation_d_un_recepteur_GNSS_version_20240603.doc",
+  "station-pmr": "ANFR_Formulaire_DIB__version_20240603.doc",
+  "bande-libre": "ANFR_Formulaire_DIB_Materiel_radioelectrique_de_faible_portee_version_20240604.doc"
+}
 const guidance={
  'bande-libre':'Ces fréquences ne nécessitent généralement pas d’autorisation individuelle. Leur utilisation reste soumise à des conditions techniques. Consultez l’annexe 7 du <a href="https://www.anfr.fr/planifier/le-tnrbf/le-tnrbf">Tableau national de répartition des bandes de fréquences ↗</a>.',
  gnss:'La DGAC, le ministère des Armées et le CNES sont affectataires des fréquences GNSS. Pour ces organismes, consultez la procédure des affectataires. Pour signaler un brouilleur repéré sur un site précis, utilisez la rubrique Contact de l’ANFR.',
@@ -107,20 +112,20 @@ types.forEach(([title,desc,signal,device,file,path])=>{
  const card=document.createElement('article')
  card.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="${path}"/></svg>
  <h3>${title}</h3><p>${desc}</p>
- <details><summary>À qui s’adresse cette fiche ?</summary><p>${guidance[file]}</p></details>
- <a class="btn" href="#services">Sélectionner →</a>
- <a class="link" href="${file}.docx" download="${file}.docx">Fiche Word non officielle ↓</a>`
+ <details><summary>À qui s’adresse ce formulaire ?</summary><p>${guidance[file]}</p></details>
+ <a class="btn" href="${file}.doc" download="${filenames[file]}" aria-label="Télécharger le formulaire ${title} au format Word">Télécharger le formulaire ↓</a>
+ <a class="link" href="#services">Trouver mon service régional →</a>`
  $('.cards').append(card)
  const download=card.querySelector('[download]')
  if(window.documentsWord)download.href=window.documentsWord[file]
- card.querySelector('.btn').onclick=()=>{
+ download.onclick=card.querySelector('.link').onclick=()=>{
   document.querySelectorAll('.cards article').forEach(el=>el.classList.toggle('chosen',el===card))
-  $('#next').innerHTML='<strong>'+title+'</strong><p>'+procedure+'</p><button class="btn">Préparer ma demande →</button> <a class="link" href="#equipements">Changer</a>'
+  $('#next').innerHTML='<strong>'+title+'</strong><p>'+procedure+'</p><button class="btn">Préparer le courriel →</button> <a class="link" href="#equipements">Changer</a>'
   $('#next button').onclick=()=>request()
  }
  function request(previous){
  const input=(name,type='text')=>`<label>${name}<input required maxlength="120" type="${type}" name="${name}"></label>`
- show(`<h2>${title}</h2><p>${procedure} · Préparation non officielle · Tous les champs sont requis. Indiquez « inconnu » si nécessaire.</p>
+ show(`<h2>${title}</h2><p>${procedure} · Aide à la rédaction du courriel. Complétez séparément le formulaire Word et joignez-le au message. Tous les champs sont requis. Indiquez « inconnu » si nécessaire.</p>
  <label>Service destinataire<select required name="zone">${zone.innerHTML}</select></label>
  ${input('Nom et prénom')}${input('E-mail','email')}${input('Adresse du brouillage, code postal et commune')}
  ${input(signal)}${input(device)}${input('Début et horaires des perturbations')}
